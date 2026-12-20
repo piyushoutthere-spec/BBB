@@ -22,6 +22,21 @@ let keys={
     right:false
 };
 
+//ball
+let balWidth=10;
+let balHeight=10;
+let balVelocityx= 3;
+let balVelocityy= 2;
+
+let ball = {
+    x: boardWidth/2,
+    y:boardHeight/2,
+    width:balWidth,
+    height:balHeight,
+    velocityx:balVelocityx,
+    velocityy:balVelocityx,
+};
+
 window.onload = function() {
     board = document.getElementById("board");
     board.width = boardWidth
@@ -53,6 +68,12 @@ function update() {
 
     context.fillStyle = "lightgreen";
     context.fillRect(player.x,player.y,player.width,player.height);
+
+    ball.x += ball.velocityx;
+    ball.y += ball.velocityy;
+
+    context.fillStyle="white";
+    context.fillRect(ball.x,ball.y,ball.width,ball.height);
 }
 
 function moveplyer(e) {
