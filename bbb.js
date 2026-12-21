@@ -26,7 +26,7 @@ let keys={
 let balWidth=10;
 let balHeight=10;
 let balVelocityx= 3;
-let balVelocityy= 2;
+let balVelocityy= -2;
 
 let ball = {
     x: boardWidth/2,
@@ -46,6 +46,7 @@ let blcrows=3;
 let blcX = 15;
 let blcY=45;
 let blcCount=0;
+let score =0;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -65,6 +66,9 @@ function update() {
     requestAnimationFrame(update);
 
     context.clearRect(0,0,boardWidth,boardHeight);
+    context.fillStyle = "white";
+    context.font = "20px Arial";
+    context.fillText("Score: " + score, 10,25);
 
     if(keys.left){
         player.x -= player.velocityX;
@@ -103,6 +107,7 @@ function update() {
         if (!blc.break && detectcollision(ball,blc)){
             blc.break  = true;
             blcCount--;
+            score += 100;
             ball.velocityy *= -1;
             break;
         }
