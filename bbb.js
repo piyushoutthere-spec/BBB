@@ -34,8 +34,18 @@ let ball = {
     width:balWidth,
     height:balHeight,
     velocityx:balVelocityx,
-    velocityy:balVelocityx,
+    velocityy:balVelocityy,
 };
+
+//blocks
+let blcArray=[];
+let blcWidth=50;
+let blcHeight=10;
+let blccolums= 8;
+let blcrows=3;
+let blcX = 15;
+let blcY=45;
+let blcCount=0;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -47,6 +57,7 @@ window.onload = function() {
     document.addEventListener("keydown",moveplyer);
     document.addEventListener("keyup", stoplyer);
 
+    createblocks();
     requestAnimationFrame(update);
 }
 
@@ -74,6 +85,17 @@ function update() {
 
     context.fillStyle="white";
     context.fillRect(ball.x,ball.y,ball.width,ball.height);
+
+    if(ball.x <=0 || ball.x+ball.width >= boardWidth){
+        ball.velocityx *= -1;
+    }
+
+    if(ball.y <= 0) {
+        ball.velocityy *= -1;
+    }
+
+    ball.x = Math.max(0,Math.min(ball.x, boardWidth - ball.width));
+    ball.y = Math.max(0,ball.y)
 }
 
 function moveplyer(e) {
@@ -96,5 +118,25 @@ function stoplyer(e){
     }
     else if(e.code == "ArrowRight"){
         keys.right = false;
+    }
+}
+
+function createblocks() {
+    blcArray=[];
+    blcCount=0;
+
+    for (let c=0; c<blccolums; c++){
+        for (let r=0;r<blcrows;r++){
+            let blc = {
+                x:blcX + c*60,
+                y:blcY + r*20,
+                width: blcWidth,
+                height: blcHeight,
+                break:false
+            };
+
+            blcArray.push(blc);
+            blcCount++;
+        }
     }
 }
