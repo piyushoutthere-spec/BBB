@@ -7,7 +7,7 @@ let context;
 //player
 let plyerwidth=80;
 let plyerheight =10;
-let plyerVelocity= 4;
+let plyerVelocity= 5;
 
 let player = {
     x: boardWidth/2 - plyerwidth/2,
@@ -43,10 +43,13 @@ let blcWidth=50;
 let blcHeight=10;
 let blccolums= 8;
 let blcrows=3;
+let level = 1;
 let blcX = 15;
 let blcY=45;
 let blcCount=0;
 let score =0;
+let gameover = false;
+let gamewon = false;
 
 window.onload = function() {
     board = document.getElementById("board");
@@ -66,6 +69,22 @@ function update() {
     requestAnimationFrame(update);
 
     context.clearRect(0,0,boardWidth,boardHeight);
+    if(gameover|| gamewon){
+        context.fillStyle = "white";
+        context.textAlign = "center";
+        context.font = "35px Arial";
+
+        if(gameover){
+            context.fillText("GAME OVER",boardWidth/2 , boardHeight/2);
+        }else{
+        context.fillText("You Win!",boardWidth/2,boardHeight/2);
+        }
+
+        context.font = "18px Arial";
+        context.fillText("Press SPACE to restart", boardWidth/2,boardHeight/2+40);
+        return;
+    }
+
     context.fillStyle = "white";
     context.font = "20px Arial";
     context.fillText("Score: " + score, 10,25);
@@ -88,15 +107,29 @@ function update() {
     ball.x += ball.velocityx;
     ball.y += ball.velocityy;
 
-    context.fillStyle="white";
-    context.fillRect(ball.x,ball.y,ball.width,ball.height);
-
     if(ball.x <=0 || ball.x+ball.width >= boardWidth){
         ball.velocityx *= -1;
     }
 
     if(ball.y <= 0) {
         ball.velocityy *= -1;
+    }
+
+    if(ball.y + ball.height >= boardHeight){
+        gameover = true;
+    }
+    if (blcCount == 0){
+        if (level < 3){
+            level++;
+            blcrows++;
+            ball.x = boardWidth/2;
+            ball.y = boardHeight/2;
+            ball.velocityx = balVelocityx;
+            ball.velocityy = balVelocityy;
+            createblocks();
+        }else{
+            gamewon = true;
+        }
     }
 
     ball.x = Math.max(0,Math.min(ball.x, boardWidth - ball.width));
@@ -141,6 +174,8 @@ function update() {
             ball.velocityx = ball.velocityx < 0 ? -1 : 1;
         }
     }
+    context.fillStyle="white";
+    context.fillRect(ball.x,ball.y,ball.width,ball.height);
 }
 
 function moveplyer(e) {
@@ -154,6 +189,10 @@ function moveplyer(e) {
 
     else if(e.code== "ArrowRight"){
         keys.right=true;
+    }
+    if(e.code == "Space" && (gameover||gamewon)){
+        restartgame();
+        return;
     }
 }
 
@@ -191,4 +230,24 @@ function createblocks() {
             blcCount++;
         }
     }
+}
+
+function restartgame(){
+    gameover=false;
+    gamewon=false;
+    score=0;
+    level = 1;
+    blcrows = 3;
+
+    player.x = boardWidth/2 - player.width/2;
+
+    ball.x = boardWidth/2;
+    ball.y = boardHeight/2;
+    ball.velocityx = balVelocityx;
+    ball.velocityy = balVelocityy;
+
+    keys.left = false;
+    keys.right = false;
+
+    createblocks();
 }
