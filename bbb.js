@@ -85,6 +85,7 @@ function update() {
         return;
     }
 
+    context.textAlign = "left";
     context.fillStyle = "white";
     context.font = "20px Arial";
     context.fillText("Score: " + score, 10,25);

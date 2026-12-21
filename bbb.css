@@ -1,5 +1,5 @@
 body {
-    min-height:90vh;
+    min-height:70vh;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -12,4 +12,28 @@ body {
     border-left:5px solid skyblue;
     border-right:5px solid skyblue;
     border-bottom: 5px solid skyblue;
+}
+
+.game-container {
+    min-height:50vh;
+    max-height:100vh;
+    flex-direction:column;
+    display:flex;
+    justify-content:flex-end;
+    align-items: center;
+    gap:5px;
+    padding-bottom:15px;
+    box-sizing:border-box;
+}
+
+.logo {
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0;
+    font-weight: normal;
+    color: white;
+    white-space: pre;
+    text-align: center;
+    margin: 0;
 }
