@@ -84,6 +84,7 @@ function update() {
     context.fillStyle = "lightgreen";
     context.fillRect(player.x,player.y,player.width,player.height);
 
+    let prevY=ball.y;
     ball.x += ball.velocityx;
     ball.y += ball.velocityy;
 
@@ -116,6 +117,19 @@ function update() {
             context.fillStyle= "skyblue";
             context.fillRect(blc.x,blc.y,blc.width,blc.height);
         }
+    }
+
+    if (
+        detectcollision(ball,player) &&
+        ball.velocityy > 0 &&
+        prevY +ball.height <= player.y
+    ) {
+        ball.y = player.y - ball.height;
+        ball.velocityy *= -1;
+
+        let hitpos = (ball.x + ball.width/2) - (player.x + player.width/2);
+
+        ball.velocityx = hitposition * 0.12;
     }
 }
 
