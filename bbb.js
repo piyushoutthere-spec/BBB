@@ -96,6 +96,22 @@ function update() {
 
     ball.x = Math.max(0,Math.min(ball.x, boardWidth - ball.width));
     ball.y = Math.max(0,ball.y)
+
+    for (let i=0; i < blcArray.length; i++) {
+        let blc = blcArray[i];
+
+        if (!blc.break && detectcollision(ball,blc)){
+            blc.break  = true;
+            blcCount--;
+            ball.velocityy *= -1;
+            break;
+        }
+
+        if(!blc.break) {
+            context.fillStyle= "skyblue";
+            context.fillRect(blc.x,blc.y,blc.width,blc.height);
+        }
+    }
 }
 
 function moveplyer(e) {
@@ -119,6 +135,13 @@ function stoplyer(e){
     else if(e.code == "ArrowRight"){
         keys.right = false;
     }
+}
+
+function detectcollision(a,b){
+    return a.x < b.x + b.width &&
+           a.x + a.width > b.x &&
+           a.y < b.y+b.height &&
+           a.y + a.height>b.y;
 }
 
 function createblocks() {
