@@ -7,7 +7,7 @@ let context;
 //player
 let plyerwidth=80;
 let plyerheight =10;
-let plyerVelocity= 10;
+let plyerVelocity= 4;
 
 let player = {
     x: boardWidth/2 - plyerwidth/2,
@@ -110,6 +110,12 @@ function update() {
             blcCount--;
             score += 100;
             ball.velocityy *= -1;
+
+            if(ball.velocityy<0){
+                ball.y = blc.y - ball.height;
+            } else{
+                ball.y = blc.y + blc.height;
+            }
             break;
         }
 
@@ -129,7 +135,11 @@ function update() {
 
         let hitpos = (ball.x + ball.width/2) - (player.x + player.width/2);
 
-        ball.velocityx = hitposition * 0.12;
+        ball.velocityx = hitpos * 0.12;
+
+        if(Math.abs(ball.velocityx)<1){
+            ball.velocityx = ball.velocityx < 0 ? -1 : 1;
+        }
     }
 }
 
