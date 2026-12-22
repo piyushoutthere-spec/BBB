@@ -80,6 +80,18 @@ function update(){
         ball.velocityy *= -1;
     }
 
+    if(collision(ball,plyer1)){
+        if(ball.x <= plyer1.x + plyer1.width){
+            ball.velocityx *= -1;
+        }
+    }
+
+    else if(collision(ball,plyer2)){
+        if(ball.x + blwid >= plyer2.x){
+            ball.velocityx *=-1;
+        }
+    }
+
     requestAnimationFrame(update)
 }
 
@@ -110,4 +122,11 @@ function moveplr(e){
 
 function out(ypos){
     return(ypos <0 || ypos + plyerHeight> boardHeight);
+}
+
+function collision(a,b){
+    return a.x < b.x+b.width &&
+           a.x + a.width > b.x &&
+           a.y < b.y + b.height &&
+           a.y + a.height > b.y;
 }
