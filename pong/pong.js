@@ -36,6 +36,13 @@ let ball = {
     velocityy:2
 }
 
+let p1s = 0;
+let p2s = 0;
+
+let wins=10;
+let gmo = false;
+let winner = "";
+
 window.onload = function(){
     board=document.getElementById("board");
     board.height = boardHeight;
@@ -49,7 +56,20 @@ window.onload = function(){
 }
 
 function update(){
+    
+    requestAnimationFrame(update)
+
     context.clearRect(0,0,board.width,board.height);
+
+    if(gmo){
+        context.fillStyle="white";
+        context.font="30px sans-serif";
+        context.textAlign = "center";
+
+        context.fillText(winner,boardWidth/2,boardHeight/2);
+
+        return;
+    }
 
     //player1
     context.fillStyle="skyblue";
@@ -92,7 +112,32 @@ function update(){
         }
     }
 
-    requestAnimationFrame(update)
+    if (!gmo){
+        if (ball.x<0){
+            p2s++;
+            resetg(1);
+        }
+        else if(ball.x + blwid>boardWidth){
+            p1s++;
+            resetg(-1);
+        }
+    }
+
+    if(p1s >= wins){
+        winner ="Player 1 Wins!";
+        gmo = true;
+    }
+    else if(p2s >= wins){
+        winner = "Player 2 Wins!";
+        gmo = true;
+    }
+
+    context.fillStyle ="white";
+    context.font = "45px sans-serif";
+    context.textAlign ="left";
+
+    context.fillText(p1s,boardWidth/5,45);
+    context.fillText(p2s,boardWidth*4/5-45,45);
 }
 
 function stoplr(e){
@@ -129,4 +174,15 @@ function collision(a,b){
            a.x + a.width > b.x &&
            a.y < b.y + b.height &&
            a.y + a.height > b.y;
+}
+
+function resetg(dir){
+    ball = {
+        x: boardWidth/2,
+        y:boardHeight/2,
+        width:blwid,
+        height: blht,
+        velocityx:dir,
+        velocityy:2
+    }
 }
