@@ -24,6 +24,18 @@ let plyer2 = {
     velocityY:0
 }
 
+let blwid = 10;
+let blht = 10;
+
+let ball = {
+    x:boardWidth/2,
+    y:boardHeight/2,
+    width:blwid,
+    height:blht,
+    velocityx:1,
+    velocityy:2
+}
+
 window.onload = function(){
     board=document.getElementById("board");
     board.height = boardHeight;
@@ -56,6 +68,16 @@ function update(){
 
     if(!out(nxtplyer2y)){
         plyer2.y = nxtplyer2y;
+    }
+
+    ball.x += ball.velocityx;
+    ball.y +=ball.velocityy;
+
+    context.fillStyle = "white";
+    context.fillRect(ball.x,ball.y,blwid,blht);
+
+    if(ball.y <= 0 || ball.y + blht>= boardHeight){
+        ball.velocityy *= -1;
     }
 
     requestAnimationFrame(update)
