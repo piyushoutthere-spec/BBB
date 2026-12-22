@@ -6,4 +6,6 @@ body{
     background-color:black;
     border-top:5px solid green;
     border-bottom: 5px solid green;
+    border-right:6px solid green;
+    border-left:6px solid green;
 }

@@ -12,14 +12,16 @@ let plyer1 = {
     x:10,
     y:boardHeight/2 - plyerHeight/2,
     width: plyerWidth,
-    height: plyerHeight
+    height: plyerHeight,
+    velocityY:0
 }
 
 let plyer2 = {
     x:boardWidth - plyerWidth-10,
     y: boardHeight/2-plyerHeight/2,
     width: plyerWidth,
-    height: plyerHeight
+    height: plyerHeight,
+    velocityY:0
 }
 
 window.onload = function(){
@@ -27,6 +29,9 @@ window.onload = function(){
     board.height = boardHeight;
     board.width = boardWidth;
     context=board.getContext("2d");
+
+    document.addEventListener("keydown",moveplr);
+    document.addEventListener("keyup",stoplr);
 
     requestAnimationFrame(update);
 }
@@ -41,5 +46,33 @@ function update(){
     //player2
     context.fillRect(plyer2.x,plyer2.y,plyer1.width,plyer1.height);
 
+    plyer1.y += plyer1.velocityY;
+    plyer2.y += plyer2.velocityY;
+
     requestAnimationFrame(update)
+}
+
+function stoplr(e){
+    if (e.code == "KeyW" || e.code == "KeyS"){
+        plyer1.velocityY = 0;
+    }
+    if(e.code == "ArrowUp"||e.code == "ArrowDown"){
+        plyer2.velocityY = 0;
+    }
+}
+
+function moveplr(e){
+    if (e.code=="KeyW"){
+        plyer1.velocityY = -3;
+    }
+    else if(e.code=="KeyS"){
+        plyer1.velocityY =3
+    }
+
+    if(e.code == "ArrowUp"){
+        plyer2.velocityY = -3;
+    }
+    else if(e.code == "ArrowDown"){
+        plyer2.velocityY =3;
+    }
 }
