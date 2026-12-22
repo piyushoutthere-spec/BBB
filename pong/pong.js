@@ -52,6 +52,9 @@ window.onload = function(){
     document.addEventListener("keydown",moveplr);
     document.addEventListener("keyup",stoplr);
 
+    document.getElementById("rst").style.display = "none";
+    document.getElementById("rst").addEventListener("click",rstgame);
+
     requestAnimationFrame(update);
 }
 
@@ -76,7 +79,7 @@ function update(){
     context.fillRect(plyer1.x,plyer1.y,plyer1.width,plyer1.height);
 
     //player2
-    context.fillRect(plyer2.x,plyer2.y,plyer1.width,plyer1.height);
+    context.fillRect(plyer2.x,plyer2.y,plyer2.width,plyer2.height);
 
     let nxtplyer1y = plyer1.y + plyer1.velocityY;
 
@@ -132,6 +135,20 @@ function update(){
         gmo = true;
     }
 
+    if(gmo){
+        document.getElementById("rst").style.display="block";
+    }
+
+    if(gmo){
+        context.fillStyle ="white";
+        context.font = "30px sans-serif";
+        context.textAlign ="center";
+
+        context.fillText(winner,boardWidth/2,boardHeight/2);
+
+        return;
+    }
+
     context.fillStyle ="white";
     context.font = "45px sans-serif";
     context.textAlign ="left";
@@ -185,4 +202,22 @@ function resetg(dir){
         velocityx:dir,
         velocityy:2
     }
+}
+
+function rstgame(){
+    p1s = 0;
+    p2s = 0;
+
+    gmo = false;
+    winner = "";
+
+    plyer1.y = boardHeight/2 - plyerHeight/2;
+    plyer2.y = boardHeight/2 - plyerHeight/2;
+
+    plyer1.velocityY = 0;
+    plyer2.velocityY = 0;
+
+    resetg(1);
+
+    document.getElementById("rst").style.display = "none";
 }
