@@ -46,8 +46,17 @@ function update(){
     //player2
     context.fillRect(plyer2.x,plyer2.y,plyer1.width,plyer1.height);
 
-    plyer1.y += plyer1.velocityY;
-    plyer2.y += plyer2.velocityY;
+    let nxtplyer1y = plyer1.y + plyer1.velocityY;
+
+    if(!out(nxtplyer1y)){
+        plyer1.y =nxtplyer1y;
+    }
+
+    let nxtplyer2y = plyer2.y + plyer2.velocityY;
+
+    if(!out(nxtplyer2y)){
+        plyer2.y = nxtplyer2y;
+    }
 
     requestAnimationFrame(update)
 }
@@ -75,4 +84,8 @@ function moveplr(e){
     else if(e.code == "ArrowDown"){
         plyer2.velocityY =3;
     }
+}
+
+function out(ypos){
+    return(ypos <0 || ypos + plyerHeight> boardHeight);
 }
